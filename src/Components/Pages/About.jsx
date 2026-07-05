@@ -11,7 +11,7 @@ import custom from '../Logos/custom.png';
 import wasim from '../Logos/wasim.jpg';
 import devesh from '../Logos/devesh.jpeg';
 // Sufiyan is commented out because the image is missing
-// import sufiyan from '../Logos/sufiyan.jpeg';
+import sufi from '../Logos/Sufiyan.jpeg';
 
 const AboutUs = () => {
   const teamMembers = [
@@ -27,21 +27,21 @@ const AboutUs = () => {
         { value: "20+", label: "Projects Delivered" },
         { value: "100%", label: "Success Rate" }
       ]
-    }
+    },
     // Sufiyan temporarily removed until image is added
-    // {
-    //   id: 3,
-    //   name: "Sufiyan Khan",
-    //   position: "Frontend Developer & UI/UX Director",
-    //   image: sufiyan,
-    //   description: "Creating beautiful, responsive user interfaces with focus on user experience and modern design.",
-    //   skills: ["React", "UI/UX Design", "Next.js", "Tailwind CSS", "Frontend Architecture"],
-    //   stats: [
-    //     { value: "3+", label: "Years Experience" },
-    //     { value: "15+", label: "Projects Delivered" },
-    //     { value: "98%", label: "Success Rate" }
-    //   ]
-    // }
+    {
+      id: 3,
+      name: "Sufiyan Khan",
+      position: "Frontend Developer & UI/UX Director" ,
+      image: sufi ,
+      description: "Creating beautiful, responsive user interfaces with focus on user experience and modern design.",
+      skills: ["React", "UI/UX Design", "Next.js", "Tailwind CSS", "Frontend Architecture"],
+      stats: [
+        { value: "3+", label: "Years Experience" },
+        { value: "15+", label: "Projects Delivered" },
+        { value: "98%", label: "Success Rate" }
+      ]
+    }
   ];
 
   const values = [
