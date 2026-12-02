@@ -3,7 +3,9 @@ import React from 'react'
 import Navbar from './Components/Navbar'
 import {BrowserRouter,Routes,Route,Router} from 'react-router-dom'
 import Home from './Pages/Home'
-
+import Service from './Pages/Service'
+import Footer from './Components/Footer'
+import About from './Pages/About'
 function App() {
   return (
     <BrowserRouter>
@@ -16,10 +18,13 @@ function App() {
             <Route path="/" element={<Home />} />
            
             {/* Other Pages */}
+            <Route path="/services" element={<Service />} />
+            <Route path="/about" element={<About />} />
             
 
           </Routes>
         </main>
+        <Footer/>
         </div>
     </BrowserRouter>
   )
