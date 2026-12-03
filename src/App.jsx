@@ -6,6 +6,7 @@ import Home from './Pages/Home'
 import Service from './Pages/Service'
 import Footer from './Components/Footer'
 import About from './Pages/About'
+import CareersPage from './Pages/Carrer'
 function App() {
   return (
     <BrowserRouter>
@@ -20,7 +21,7 @@ function App() {
             {/* Other Pages */}
             <Route path="/services" element={<Service />} />
             <Route path="/about" element={<About />} />
-            
+            <Route path="/careers" element={<CareersPage />} />
 
           </Routes>
         </main>
