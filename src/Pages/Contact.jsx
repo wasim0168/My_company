@@ -1,258 +1,151 @@
-import React, { useState } from "react";
-import { 
-  FiMail, FiPhone, FiMapPin, FiClock, FiSend, FiCheckCircle, 
-  FiAlertCircle, FiUser, FiMessageSquare, FiBriefcase, FiGlobe,
-  FiTwitter, FiLinkedin, FiGithub, FiInstagram, FiArrowRight,
-  FiCalendar, FiAward, FiThumbsUp, FiUsers, FiStar,
-  FiFacebook
-} from "react-icons/fi";
-import { HiOutlineSparkles } from "react-icons/hi";
-import "../Style/Contact.css";
+import React, { useRef, useState } from 'react';
+import emailjs from '@emailjs/browser';
+import ServiceCard from '../Components/ServiceCard';
 
-const ContactPage = () => {
-  const API_URL = "https://react-resicode-1.onrender.com";
+const SERVICE_ID = 'service_hb8c5uf';
+const TEMPLATE_ID = 'template_uagmptg';
+const PUBLIC_KEY = 'T-TuI_XWw8D7W02Dj';
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    serviceType: "",
-    subject: "",
-    message: "",
-  });
+const serviceTypes = [
+  'Web Development',
+  'Mobile App Development',
+  'UI/UX Design',
+  'Digital Marketing',
+  'Consulting',
+  'Other',
+];
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formErrors, setFormErrors] = useState({});
-  const [successMessage, setSuccessMessage] = useState("");
-  const [errorMessage, setErrorMessage] = useState("");
+const inputClass =
+  'mb-0 min-h-11 w-full rounded-md border border-gray-500 bg-white px-3 py-2.5 leading-[1.2] text-gray-900 focus:outline-2 focus:outline-indigo-600';
+const labelClass = 'mb-1.5 block text-sm font-semibold leading-[1.2]';
 
-  const serviceTypes = [
-    "Web Development",
-    "Mobile App Development",
-    "UI/UX Design",
-    "Digital Marketing",
-    "Consulting",
-    "Other",
-  ];
+const FieldError = ({ message }) =>
+  message ? <p className="mb-4 mt-1 text-sm leading-tight text-red-700">{message}</p> : <div className="mb-4" />;
 
-  const contactInfo = [
-    { icon: <FiMail />, title: "Email Us", primary: "contact@resicode.com", secondary: "contact@resicode.com", link: "mailto:info@resicode.com" },
-    { icon: <FiPhone />, title: "Call Us", primary: "+91 9529468439", link: "tel:+919529468439" },
-    { icon: <FiMapPin />, title: "Visit Us", primary: "Memon Colony", secondary: "Nagpur, Maharashtra 440026", link: "https://maps.google.com" },
-    { icon: <FiClock />, title: "Working Hours", primary: "Mon - Sat", secondary: "10:00 AM - 7:00 PM", link: "#" },
-  ];
+const Contact = () => {
+  const form = useRef();
+  const [errors, setErrors] = useState({});
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState({ type: '', text: '' });
 
-  const stats = [
-    { icon: <FiAward />, value: "50+", label: "Projects Completed" },
-    { icon: <FiUsers />, value: "30+", label: "Happy Clients" },
-    { icon: <FiThumbsUp />, value: "98%", label: "Satisfaction Rate" },
-    { icon: <FiStar />, value: "24/7", label: "Support Available" },
-  ];
-
+  // Clear a field's error and the old message when the visitor edits the form
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
-    if (formErrors[name]) setFormErrors({ ...formErrors, [name]: "" });
-    if (successMessage) setSuccessMessage("");
-    if (errorMessage) setErrorMessage("");
+    if (errors[e.target.name]) setErrors({ ...errors, [e.target.name]: '' });
+    if (status.text) setStatus({ type: '', text: '' });
   };
 
-  const validateForm = () => {
-    const errors = {};
-    if (!formData.name.trim()) errors.name = "Name is required";
-    if (!formData.email.trim()) {
-      errors.email = "Email is required";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      errors.email = "Please enter a valid email";
-    }
-    if (!formData.message.trim()) errors.message = "Message is required";
-    return errors;
+  const validate = () => {
+    const data = new FormData(form.current);
+    const err = {};
+    if (!data.get('user_name').trim()) err.user_name = 'Name is required';
+    const email = data.get('user_email').trim();
+    if (!email) err.user_email = 'Email is required';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) err.user_email = 'Please enter a valid email';
+    if (!data.get('message').trim()) err.message = 'Message is required';
+    return err;
   };
 
-  const handleSubmit = async (e) => {
+  const sendEmail = (e) => {
     e.preventDefault();
-    const errors = validateForm();
-    if (Object.keys(errors).length > 0) {
-      setFormErrors(errors);
+    const err = validate();
+    if (Object.keys(err).length) {
+      setErrors(err);
       return;
     }
+    setSending(true);
+    setStatus({ type: '', text: '' });
 
-    setIsSubmitting(true);
-    setErrorMessage("");
-    setSuccessMessage("");
-
-    try {
-      const response = await fetch(`${API_URL}/api/contact/send`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-      const result = await response.json();
-      if (response.ok && result.success) {
-        setSuccessMessage(result.message || "Message sent successfully!");
-        setFormData({ name: "", email: "", phone: "", serviceType: "", subject: "", message: "" });
-      } else {
-        setErrorMessage(result.message || "Failed to send message. Please try again.");
-      }
-    } catch (error) {
-      console.error("Error sending contact form:", error);
-      setErrorMessage("Failed to connect to server. Please try again later.");
-    } finally {
-      setIsSubmitting(false);
-    }
+    emailjs
+      .sendForm(SERVICE_ID, TEMPLATE_ID, form.current, PUBLIC_KEY)
+      .then(
+        () => {
+          form.current.reset();
+          setStatus({ type: 'ok', text: 'Message sent successfully! We will reply within 24 hours.' });
+        },
+        (error) => {
+          console.error('Error sending message:', error);
+          setStatus({ type: 'error', text: 'Failed to send message. Please try again.' });
+        }
+      )
+      .finally(() => setSending(false));
   };
 
   return (
-    <div className="contact-page-modern">
-      {/* Hero Section */}
-      <section className="contact-hero-modern">
-        <div className="hero-bg-gradient"></div>
-        <div className="hero-particles"></div>
-        <div className="contact-container-modern">
-          <div className="hero-content-modern">
-            <div className="hero-badge-modern">
-              <HiOutlineSparkles />
-              <span>Get In Touch</span>
-            </div>
-            <h1 className="hero-title-modern">
-              Let's <span>Create</span> Something<br />Amazing Together
-            </h1>
-            <p className="hero-description-modern">
-              Have a project in mind? We'd love to hear about it. Our team is ready to bring your ideas to life.
-            </p>
+    <div className="bg-white text-gray-900">
+      <header className="mx-auto max-w-[760px] px-6 pb-10 pt-[72px]">
+        <h1 className="mb-3 text-[32px] font-bold leading-tight md:text-[40px]">Contact us</h1>
+        <p className="text-lg leading-relaxed text-gray-600">
+          Tell us about your project. We reply within 24 hours.
+        </p>
+      </header>
+
+      <section className="mx-auto max-w-[1080px] px-6 pb-[72px]">
+        <div className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
+          {/* Contact details */}
+          <div className="flex flex-col gap-4">
+            <ServiceCard title="Email">
+              <a href="mailto:contact@resicode.com" className="text-gray-900 hover:text-indigo-600">contact@resicode.com</a>
+            </ServiceCard>
+            <ServiceCard title="Phone">
+              <a href="tel:+919529468439" className="text-gray-900 hover:text-indigo-600">+91 9529468439</a>
+            </ServiceCard>
+            <ServiceCard title="Office" text="Memon Colony, Nagpur, Maharashtra 440026" />
+            <ServiceCard title="Working hours" text="Mon – Sat, 10:00 AM – 7:00 PM" />
           </div>
-        </div>
-      </section>
 
-      {/* Main Contact Section */}
-      <section className="contact-main-modern">
-        <div className="contact-container-modern">
-          <div className="contact-grid-modern">
-            {/* Left Side - Contact Info */}
-            <div className="contact-info-modern">
-              <div className="info-header-modern">
-                <h2>Contact <span>Information</span></h2>
-                <p>Reach out to us through any of the following channels</p>
-              </div>
-              
-              <div className="contact-cards-modern">
-                {contactInfo.map((item, i) => (
-                  <a key={i} href={item.link} className="contact-card-modern">
-                    <div className="card-icon-modern">{item.icon}</div>
-                    <div className="card-content-modern">
-                      <h3>{item.title}</h3>
-                      <p className="primary">{item.primary}</p>
-                      <p className="secondary">{item.secondary}</p>
-                    </div>
-                    <FiArrowRight className="card-arrow" />
-                  </a>
-                ))}
-              </div>
+          {/* Form */}
+          <form ref={form} onSubmit={sendEmail} onChange={handleChange} noValidate className="rounded-lg border border-gray-200 bg-white p-7">
+            <h2 className="mb-5 text-[22px] font-bold leading-[1.2]">Send us a message</h2>
 
-              <div className="social-section-modern">
-                <h3>Follow Us</h3>
-                <div className="social-icons-modern">
-                  <a href="https://www.facebook.com/share/1Cw4XifXPf/" className="social-icon"><FiFacebook /></a>
-                  <a href="https://www.linkedin.com/company/megascript/" className="social-icon"><FiLinkedin /></a>
-                  <a href="https://www.instagram.com/resicode_solutions?igsh=MmZjd3MxNW43OTFk" className="social-icon"><FiInstagram /></a>
-                </div>
-              </div>
-            </div>
+            <label htmlFor="user_name" className={labelClass}>Full name *</label>
+            <input id="user_name" name="user_name" type="text" placeholder="Your full name" className={inputClass} />
+            <FieldError message={errors.user_name} />
 
-            {/* Right Side - Contact Form */}
-            <div className="contact-form-modern">
-              <div className="form-header-modern">
-                <h2>Send us a <span>Message</span></h2>
-                <p>We'll get back to you within 24 hours</p>
-              </div>
+            <label htmlFor="user_email" className={labelClass}>Email address *</label>
+            <input id="user_email" name="user_email" type="email" placeholder="you@example.com" className={inputClass} />
+            <FieldError message={errors.user_email} />
 
-              {successMessage && (
-                <div className="alert-success-modern">
-                  <FiCheckCircle />
-                  <span>{successMessage}</span>
-                </div>
-              )}
+            <label htmlFor="user_phone" className={labelClass}>Phone number</label>
+            <input id="user_phone" name="user_phone" type="tel" placeholder="+91" className={inputClass} />
+            <div className="mb-4" />
 
-              {errorMessage && (
-                <div className="alert-error-modern">
-                  <FiAlertCircle />
-                  <span>{errorMessage}</span>
-                </div>
-              )}
+            <label htmlFor="service_type" className={labelClass}>Service type</label>
+            <select id="service_type" name="service_type" defaultValue="" className={inputClass}>
+              <option value="">Select a service</option>
+              {serviceTypes.map((s) => <option key={s} value={s}>{s}</option>)}
+            </select>
+            <div className="mb-4" />
 
-              <form onSubmit={handleSubmit} className="form-modern">
-                <div className="form-row-modern">
-                  <div className="form-group-modern">
-                    <label><FiUser /> Full Name *</label>
-                    <input type="text" name="name" value={formData.name} onChange={handleChange} placeholder="Enter Your Full Name" />
-                    {formErrors.name && <span className="error-text">{formErrors.name}</span>}
-                  </div>
-                  <div className="form-group-modern">
-                    <label><FiMail /> Email Address *</label>
-                    <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="Enter Your Email" />
-                    {formErrors.email && <span className="error-text">{formErrors.email}</span>}
-                  </div>
-                </div>
+            <label htmlFor="subject" className={labelClass}>Subject</label>
+            <input id="subject" name="subject" type="text" placeholder="Project inquiry" className={inputClass} />
+            <div className="mb-4" />
 
-                <div className="form-row-modern">
-                  <div className="form-group-modern">
-                    <label><FiPhone /> Phone Number</label>
-                    <input type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder="+91" />
-                  </div>
-                  <div className="form-group-modern">
-                    <label><FiBriefcase /> Service Type</label>
-                    <select name="serviceType" value={formData.serviceType} onChange={handleChange}>
-                      <option value="">Select a service</option>
-                      {serviceTypes.map((s, i) => <option key={i} value={s}>{s}</option>)}
-                    </select>
-                  </div>
-                </div>
+            <label htmlFor="message" className={labelClass}>Message *</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell us about your project" className={inputClass} />
+            <FieldError message={errors.message} />
 
-                <div className="form-group-modern">
-                  <label><FiMessageSquare /> Subject</label>
-                  <input type="text" name="subject" value={formData.subject} onChange={handleChange} placeholder="Project Inquiry" />
-                </div>
+            <button
+              type="submit"
+              disabled={sending}
+              className="min-h-11 rounded-md bg-indigo-600 px-5 py-3 text-[15px] font-semibold text-white hover:bg-indigo-800 disabled:bg-gray-400"
+            >
+              {sending ? 'Sending...' : 'Send message'}
+            </button>
 
-                <div className="form-group-modern">
-                  <label><FiMessageSquare /> Message *</label>
-                  <textarea name="message" rows="5" value={formData.message} onChange={handleChange} placeholder="Tell us about your project..." />
-                  {formErrors.message && <span className="error-text">{formErrors.message}</span>}
-                </div>
-
-                <button type="submit" disabled={isSubmitting} className="submit-btn-modern">
-                  {isSubmitting ? "Sending..." : "Send Message"}
-                  <FiSend />
-                </button>
-
-                <p className="form-note">We respect your privacy. Your information is safe with us.</p>
-              </form>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Map Section */}
-      <section className="contact-map-modern">
-        <div className="contact-container-modern">
-          <div className="map-header">
-            <h2>Find <span>Us</span></h2>
-            <p>Visit our office location</p>
-          </div>
-          <div className="map-container-modern">
-            <iframe 
-              src="https://maps.google.com/maps?q=RESICODE%20SOLUTIONS%20Memon%20Colony%20Old%20Kamptee%20Road%20Opposite%20Dadima%20Masjid%20Kalamna%20Bhilgaon%20Nagpur%20Maharashtra%20440026&t=&z=15&ie=UTF8&iwloc=&output=embed" 
-              width="100%" 
-              height="100%" 
-              style={{ border: 0 }} 
-              allowFullScreen="" 
-              loading="lazy" 
-              title="Office Location"
-            ></iframe>
-          </div>
+            {status.text && (
+              <p
+                role={status.type === 'error' ? 'alert' : 'status'}
+                className={`mt-4 text-sm font-semibold ${status.type === 'error' ? 'text-red-700' : 'text-green-700'}`}
+              >
+                {status.text}
+              </p>
+            )}
+            <p className="mt-3 text-sm text-gray-600">We respect your privacy. Your information is safe with us.</p>
+          </form>
         </div>
       </section>
     </div>
   );
 };
 
-export default ContactPage;
+export default Contact;
