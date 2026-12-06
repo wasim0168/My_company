@@ -1,5 +1,7 @@
 import React, { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import ServiceCard from '../Components/ServiceCard';
 
 const SERVICE_ID = 'service_hb8c5uf';
@@ -17,6 +19,16 @@ const serviceTypes = [
 
 const inputClass =
   'mb-0 min-h-11 w-full rounded-md border border-gray-500 bg-white px-3 py-2.5 leading-[1.2] text-gray-900 focus:outline-2 focus:outline-indigo-600';
+const toastOptions = {
+  position: 'top-right',
+  autoClose: 3000,
+  hideProgressBar: false,
+  closeOnClick: true,
+  pauseOnHover: true,
+  draggable: true,
+  theme: 'dark',
+};
+
 const labelClass = 'mb-1.5 block text-sm font-semibold leading-[1.2]';
 
 const FieldError = ({ message }) =>
@@ -26,12 +38,10 @@ const Contact = () => {
   const form = useRef();
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
-  const [status, setStatus] = useState({ type: '', text: '' });
 
-  // Clear a field's error and the old message when the visitor edits the form
+  // Clear a field's error when the visitor edits it
   const handleChange = (e) => {
     if (errors[e.target.name]) setErrors({ ...errors, [e.target.name]: '' });
-    if (status.text) setStatus({ type: '', text: '' });
   };
 
   const validate = () => {
@@ -53,18 +63,17 @@ const Contact = () => {
       return;
     }
     setSending(true);
-    setStatus({ type: '', text: '' });
 
     emailjs
       .sendForm(SERVICE_ID, TEMPLATE_ID, form.current, PUBLIC_KEY)
       .then(
         () => {
           form.current.reset();
-          setStatus({ type: 'ok', text: 'Message sent successfully! We will reply within 24 hours.' });
+          toast.success('Message Was Sent Successfully !✅', toastOptions);
         },
         (error) => {
           console.error('Error sending message:', error);
-          setStatus({ type: 'error', text: 'Failed to send message. Please try again.' });
+          toast.error('Failed to send message. Please try again.', toastOptions);
         }
       )
       .finally(() => setSending(false));
@@ -72,6 +81,7 @@ const Contact = () => {
 
   return (
     <div className="bg-white text-gray-900">
+      <ToastContainer />
       <header className="mx-auto max-w-[760px] px-6 pb-10 pt-[72px]">
         <h1 className="mb-3 text-[32px] font-bold leading-tight md:text-[40px]">Contact us</h1>
         <p className="text-lg leading-relaxed text-gray-600">
@@ -110,7 +120,7 @@ const Contact = () => {
             <div className="mb-4" />
 
             <label htmlFor="service_type" className={labelClass}>Service type</label>
-            <select id="service_type" name="service_type" defaultValue="" className={inputClass}>
+            <select id="service_type" name="user_service" defaultValue="" className={inputClass}>
               <option value="">Select a service</option>
               {serviceTypes.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
@@ -132,14 +142,6 @@ const Contact = () => {
               {sending ? 'Sending...' : 'Send message'}
             </button>
 
-            {status.text && (
-              <p
-                role={status.type === 'error' ? 'alert' : 'status'}
-                className={`mt-4 text-sm font-semibold ${status.type === 'error' ? 'text-red-700' : 'text-green-700'}`}
-              >
-                {status.text}
-              </p>
-            )}
             <p className="mt-3 text-sm text-gray-600">We respect your privacy. Your information is safe with us.</p>
           </form>
         </div>
