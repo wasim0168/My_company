@@ -1,7 +1,7 @@
 // App.jsx (Updated - Footer on all pages)
 import React from 'react'
 import Navbar from './Components/Navbar'
-import {BrowserRouter,Routes,Route,Router} from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Router } from 'react-router-dom'
 import Home from './Pages/Home'
 import Service from './Pages/Service'
 import Footer from './Components/Footer'
@@ -15,19 +15,19 @@ function App() {
         {/* Navbar appears on all pages */}
         <Navbar />
         <main className="flex-grow">
-            <Routes>
+          <Routes>
             {/* Home Page Route */}
             <Route path="/" element={<Home />} />
-           
+
             {/* Other Pages */}
             <Route path="/services" element={<Service />} />
             <Route path="/about" element={<About />} />
             <Route path="/careers" element={<CareersPage />} />
-<Route path='contact' element = {<Contact/>} />
+            <Route path='contact' element={<Contact />} />
           </Routes>
         </main>
-        <Footer/>
-        </div>
+        <Footer />
+      </div>
     </BrowserRouter>
   )
 }
