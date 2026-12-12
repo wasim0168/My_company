@@ -10,25 +10,7 @@ import CareersPage from './Pages/Carrer'
 import Contact from './Pages/Contact'
 function App() {
   return (
-    <BrowserRouter>
-      <div className="min-h-screen flex flex-col">
-        {/* Navbar appears on all pages */}
-        <Navbar />
-        <main className="flex-grow">
-          <Routes>
-            {/* Home Page Route */}
-            <Route path="/" element={<Home />} />
-
-            {/* Other Pages */}
-            <Route path="/services" element={<Service />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/careers" element={<CareersPage />} />
-            <Route path='contact' element={<Contact />} />
-          </Routes>
-        </main>
-        <Footer />
-      </div>
-    </BrowserRouter>
+   <div></div>
   )
 }
 
