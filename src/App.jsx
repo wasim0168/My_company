@@ -1,16 +1,19 @@
 // App.jsx (Updated - Footer on all pages)
-import React from 'react'
+import React, { useState } from 'react'
+import { BrowserRouter } from 'react-router-dom'
+import SplashScreen from './Components/SplashScreen'
 import Navbar from './Components/Navbar'
-import { BrowserRouter, Routes, Route, Router } from 'react-router-dom'
-import Home from './Pages/Home'
-import Service from './Pages/Service'
 import Footer from './Components/Footer'
-import About from './Pages/About'
-import CareersPage from './Pages/Carrer'
-import Contact from './Pages/Contact'
 function App() {
+  const [loading,setLoading] = useState(true)
+  if (loading) {
+    return <SplashScreen onFinish={()=>setLoading(false)}/>
+  }
   return (
-   <div></div>
+    <BrowserRouter>
+   <Navbar/>
+   <Footer/>
+   </BrowserRouter>
   )
 }
 
