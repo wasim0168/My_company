@@ -24,9 +24,14 @@ function Navbar() {
     <header className="sticky top-0 z-50 border-b border-white/10 bg-ink">
       <nav className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6">
         {/* Logo */}
-        <Link to="/" className="flex items-center">
-          <img src={logo} alt="Resicode Solutions" className="h-12 w-auto" />
-        </Link>
+        {/* Logo */}
+<Link to="/" className="flex h-full shrink-0 items-center">
+  <img
+    src={logo}
+    alt="Resicode Solutions"
+    className="h-14 w-auto object-contain md:h-[68px]"
+  />
+</Link>
 
         {/* Desktop links */}
         <ul className="hidden items-center gap-10 md:flex">
