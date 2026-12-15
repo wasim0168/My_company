@@ -6,24 +6,24 @@ import Navbar from './Components/Navbar'
 import Footer from './Components/Footer'
 import { Routes } from 'react-router-dom'
 import Home from './Pages/Home'
+import Service from './Pages/Service'
+import Contact from './Pages/Contact'
 function App() {
   const [loading, setLoading] = useState(true)
-  if (loading) {
-    return <SplashScreen onFinish={() => setLoading(false)} />
-  }
+
   return (
-    <BrowserRouter>
-      
-        
-          <Navbar />
-          <Routes>
-            <Route path='/' element={<Home />} />
-          </Routes>
-        
+    <>
+      {loading && <SplashScreen onFinish={() => setLoading(false)} />}
+      <BrowserRouter>
+        <Navbar />
+        <Routes>
+          <Route path='/' element={<Home />} />
+           <Route path="/services" element={<Service />} />
+           <Route path='contact' element={<Contact />} />
+        </Routes>
         <Footer />
-      
-    </BrowserRouter>
+      </BrowserRouter>
+    </>
   )
 }
-
 export default App
