@@ -1,6 +1,6 @@
 import img1 from "../assets/images/img1.png"
 import img2 from '../assets/images/img2.png'
-import img3 from "../assets/images/img3.jpg"
+import img3 from "../assets/images/img3.png"
 export const projects = [
   {
     id: "ather-trading",
@@ -8,7 +8,7 @@ export const projects = [
     title: "Ather Trading",
     category: "Trading",
     image: img3, 
-    url :"https://www.tradeather.com/"
+    url :"https://athertrading.com/"
   },
   {
     id: "jk-auto-electron",

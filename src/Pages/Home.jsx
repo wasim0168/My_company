@@ -1,5 +1,6 @@
 import { useState } from "react";
-import Button from "../Components/Button";
+// import Button from "../Components/Button";
+import Button from "../components/Button";
 // import HeroScene from "../Components/HeroScence";
 import { SquareCode, Smartphone, Layers, ShoppingBag, TrendingUp } from "lucide-react"
 // import LogoScence from "../Components/LogoScence"
@@ -168,40 +169,41 @@ function Home() {
             >
               {projects.map((project) => (
                 <a
-  key={project.id}
-  href={project.url}
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label={`Open ${project.title} website`}
-  className="group flex w-full shrink-0 flex-col border border-white/10 bg-ink transition-colors duration-300 hover:border-brand md:w-[calc(50%-12px)]"
->
-  {/* Screenshot, clean with no text on top */}
-  <div className="relative aspect-[16/10] overflow-hidden border-b border-white/10">
-    <img
-      src={project.image}
-      alt={project.title}
-      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-    />
-    <span className="absolute top-3 left-3 bg-black/80 px-3 py-1 font-mono text-xs tracking-widest text-white">
-      {project.number}
-    </span>
-  </div>
+                  key={project.id}
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open ${project.title} website`}
+                  className="group flex w-full shrink-0 flex-col border border-white/10 bg-ink transition-colors duration-300 hover:border-brand md:w-[calc(50%-12px)]"
+                >
+                  {/* Screenshot, clean with no text on top */}
+                  {/* Screenshot - clean with no text on top */}
+                  <div className="relative aspect-video w-full overflow-hidden bg-[#0a0a0a] p-2">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute left-4 top-4 bg-black/70 px-2.5 py-1 font-mono text-xs text-white backdrop-blur-sm">
+                      {String(project.id).padStart(2, "0")}
+                    </span>
+                  </div>
 
-  {/* Info bar */}
-  <div className="flex items-end justify-between gap-4 p-5 md:p-6">
-    <div className="min-w-0">
-      <p className="mb-1 font-mono text-[11px] tracking-widest text-gray-400 uppercase">
-        {project.category}
-      </p>
-      <h3 className="truncate text-xl font-bold text-white md:text-2xl">
-        {project.title}
-      </h3>
-    </div>
-    <span className="shrink-0 border border-white/20 px-3 py-2 text-white transition-colors duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-black">
-      ↗
-    </span>
-  </div>
-</a>
+                  {/* Info bar */}
+                  <div className="flex items-end justify-between gap-4 p-5 md:p-6">
+                    <div className="min-w-0">
+                      <p className="mb-1 font-mono text-[11px] tracking-widest text-gray-400 uppercase">
+                        {project.category}
+                      </p>
+                      <h3 className="truncate text-xl font-bold text-white md:text-2xl">
+                        {project.title}
+                      </h3>
+                    </div>
+                    <span className="shrink-0 border border-white/20 px-3 py-2 text-white transition-colors duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-black">
+                      ↗
+                    </span>
+                  </div>
+                </a>
               ))}
             </div>
           </div>

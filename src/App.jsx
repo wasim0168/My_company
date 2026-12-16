@@ -8,6 +8,8 @@ import { Routes } from 'react-router-dom'
 import Home from './Pages/Home'
 import Service from './Pages/Service'
 import Contact from './Pages/Contact'
+import About from './Pages/About'
+import Careers from './Pages/Carrer'
 function App() {
   const [loading, setLoading] = useState(true)
 
@@ -20,6 +22,8 @@ function App() {
           <Route path='/' element={<Home />} />
            <Route path="/services" element={<Service />} />
            <Route path="/contact" element={<Contact />} />
+           <Route path="/about" element={<About />} />
+           <Route path="/careers" element={<Careers />} />
         </Routes>
         <Footer />
       </BrowserRouter>
